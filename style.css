@@ -1,13 +1,156 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --table: #0b0d0c;
+  --rail: #121514;
+  --ctrl: #191d1b;
+  --ctrl-hover: #222825;
+  --line: #28302c;
+  --line-strong: #3d4843;
+  --ink: #e4e6e1;
+  --muted: #828c86;
+  --rail-h: 40px;
+}
+
 html, body {
   margin: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #0b0d0c;
+  background: var(--table);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  user-select: none;
 }
+
 #bench {
   display: block;
   width: 100%;
-  height: 100%;
+  height: calc(100% - var(--rail-h));
+  cursor: default;
+  touch-action: none;
+}
+
+.readout {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+}
+
+.stats,
+.sel-info {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sel-info {
+  color: #b8c2bc;
+}
+
+.hint {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  font-size: 11px;
+  color: #66706a;
+  pointer-events: none;
+}
+
+.rail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--rail-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--rail);
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.rail-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rail-right {
+  margin-left: auto;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+button,
+select {
+  height: 26px;
+  padding: 0 9px;
+  background: var(--ctrl);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#spread-btn {
+  text-transform: capitalize;
+  min-width: 64px;
+}
+
+button:hover,
+select:hover {
+  background: var(--ctrl-hover);
+  border-color: #55635c;
+}
+
+button:active {
+  background: #101312;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 1px solid #d4d8cf;
+  outline-offset: 1px;
+}
+
+button.on {
+  background: var(--ink);
+  color: var(--table);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .hint {
+    display: none;
+  }
+
+  .rail-right {
+    margin-left: 0;
+  }
 }

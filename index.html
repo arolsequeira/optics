@@ -8,6 +8,45 @@
 </head>
 <body>
   <canvas id="bench"></canvas>
+
+  <div class="readout" aria-live="polite">
+    <span class="brand">optics</span>
+    <span class="stats" id="stats">beams 0 | segs 0</span>
+    <span class="sel-info" id="sel-info"></span>
+  </div>
+
+  <div class="hint" id="hint">
+    drag to move | handle, wheel, or q/e to rotate | g glass | shift snap | del remove
+  </div>
+
+  <footer class="rail" id="rail">
+    <div class="rail-group">
+      <button type="button" data-add="prism">+ Prism</button>
+      <button type="button" data-add="lens">+ Lens</button>
+      <button type="button" data-add="mirror">+ Mirror</button>
+      <button type="button" data-add="splitter">+ Splitter</button>
+    </div>
+
+    <span class="divider"></span>
+
+    <div class="rail-group">
+      <button type="button" id="beam-mode-btn" class="on">White</button>
+      <button type="button" id="spread-btn">single</button>
+    </div>
+
+    <span class="divider"></span>
+
+    <div class="rail-group rail-right">
+      <select id="preset-select" aria-label="Optical bench preset">
+        <option value="prism">Prism dispersion</option>
+        <option value="lens">Convex focus</option>
+        <option value="cavity">Mirror cavity</option>
+        <option value="split">Beam splitter</option>
+      </select>
+      <button type="button" id="clear-btn">Clear</button>
+    </div>
+  </footer>
+
   <script src="ray.js"></script>
   <script src="bench.js"></script>
   <script src="app.js"></script>
